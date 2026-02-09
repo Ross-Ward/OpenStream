@@ -8,8 +8,6 @@ use crate::core::{
 };
 use crate::scrapers::base::Scraper;
 
-const BASE_URL: &str = "https://totalsportek.pro";
-
 pub struct TotalSportekScraper {
     base_url: String,
 }
@@ -17,7 +15,7 @@ pub struct TotalSportekScraper {
 impl TotalSportekScraper {
     pub fn new() -> Self {
         Self {
-            base_url: BASE_URL.to_string(),
+            base_url: std::env::var("TOTALSPORTEK_BASE_URL").expect("TOTALSPORTEK_BASE_URL must be set"),
         }
     }
 

@@ -8,9 +8,6 @@ use crate::core::{
 };
 use crate::scrapers::base::Scraper;
 
-const BASE_URL: &str = "https://streameast.app";
-const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-
 pub struct StreamEastScraper {
     base_url: String,
 }
@@ -18,7 +15,7 @@ pub struct StreamEastScraper {
 impl StreamEastScraper {
     pub fn new() -> Self {
         Self {
-            base_url: BASE_URL.to_string(),
+            base_url: std::env::var("STREAMEAST_BASE_URL").expect("STREAMEAST_BASE_URL must be set"),
         }
     }
 
