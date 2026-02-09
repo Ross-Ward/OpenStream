@@ -1,0 +1,48 @@
+# Build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+/data/
+
+# Logs
+/logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (for frontend tooling)
+node_modules/
+dist/
+.cache/
+
+# Tauri
+/src-tauri/target/
+/src-tauri/WixTools/
+
+# Testing
+/coverage/
+
+# Temporary files
+*.tmp
+*.temp
+build_*.txt
+check_*.txt
+server_output.txt

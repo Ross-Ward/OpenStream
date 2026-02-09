@@ -1,0 +1,19 @@
+[brand]
+name = "opensports"
+display_name = "OpenSports"
+tagline = "Free Live Sports Streaming - Watch Every Game"
+content_type = "sports"
+
+[theme]
+primary_color = "#FF6B35"
+secondary_color = "#004E89"
+accent_color = "#F7931E"
+
+[scrapers]
+enabled = ["sportsurge", "streameast", "soccer_free"]
+
+[features]
+live_scores = true
+betting_odds = false
+chat = true
+favorites = true

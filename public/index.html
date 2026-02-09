@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamMax - Live Sports Streaming</title>
+    <meta name="description" content="Watch live sports streams from around the world">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <h1 class="brand-name">Open Sports</h1>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search teams, leagues..."
+                            autocomplete="off">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-wrapper">
+                <div class="filter-group">
+                    <button class="filter-pill active" data-sport="all">
+                        All Sports
+                    </button>
+                    <button class="filter-pill" data-sport="soccer">
+                        Soccer
+                    </button>
+                    <button class="filter-pill" data-sport="basketball">
+                        Basketball
+                    </button>
+                    <button class="filter-pill" data-sport="american football">
+                        NFL
+                    </button>
+                    <button class="filter-pill" data-sport="nhl">
+                        Hockey
+                    </button>
+                    <button class="filter-pill" data-sport="mma">
+                        MMA/Fighting
+                    </button>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="toggle-btn" data-view="live">
+                        Live Only
+                    </button>
+                    <button class="toggle-btn active" data-view="all">
+                        All Events
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading events...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <h3>Failed to load events</h3>
+                <p id="errorMessage"></p>
+                <button onclick="location.reload()" class="btn-primary">Retry</button>
+            </div>
+
+            <!-- Event Stats -->
+            <div id="eventStats" class="event-stats" style="display: none;">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalEvents">0</span>
+                    <span class="stat-label">Total Events</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="liveEvents">0</span>
+                    <span class="stat-label">🔴 Live Now</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="sportsCount">0</span>
+                    <span class="stat-label">Sports</span>
+                </div>
+            </div>
+
+            <!-- Live Events Section -->
+            <section id="liveSection" style="display: none; margin-bottom: 3rem;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="status-indicator live"></span> Live Events
+                    </h2>
+                    <span class="section-count" id="liveCountBadge">0</span>
+                </div>
+                <div id="liveGrid" class="events-grid">
+                    <!-- Live cards here -->
+                </div>
+            </section>
+
+            <!-- Upcoming Events Section -->
+            <section id="upcomingSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        Upcoming Events
+                    </h2>
+                    <span class="section-count" id="upcomingCountBadge">0</span>
+                </div>
+                <div id="upcomingGrid" class="events-grid">
+                    <!-- Upcoming cards here -->
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-icon-box"></div>
+                <h3>No events found</h3>
+                <p>Try adjusting your filters or search query</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Event Detail Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <div id="modalMeta" class="modal-meta"></div>
+            </div>
+
+            <div class="modal-body">
+                <div class="stream-player">
+                    <div class="player-placeholder">
+                        <span class="player-icon">📺</span>
+                        <p>Select a stream to watch</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+                            Streams will open in a new window
+                        </p>
+                    </div>
+                </div>
+
+                <div class="streams-section">
+                    <h3 class="streams-title">Available Streams</h3>
+                    <div id="streamsList" class="streams-list">
+                        <!-- Stream options will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                StreamMax • Powered by Rust 🦀 •
+                <span id="lastUpdated">Updated just now</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>

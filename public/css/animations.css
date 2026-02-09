@@ -1,0 +1,229 @@
+/* ===== Keyframe Animations ===== */
+
+/* Spin Animation (for loading spinner) */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Float Animation (for brand icon) */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Pulse Animation (for live badge) */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide In From Right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide In From Left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Shimmer Effect (for loading states) */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Glow Pulse */
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+    }
+}
+
+/* ===== Animation Classes ===== */
+
+/* Apply pulse to live badges */
+.event-badge {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Fade in event cards */
+.event-card {
+    animation: fadeIn 0.4s ease-out;
+    animation-fill-mode: both;
+}
+
+/* Stagger animation for grid items */
+.event-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.event-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.event-card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.event-card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.event-card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.event-card:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.event-card:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.event-card:nth-child(8) {
+    animation-delay: 0.4s;
+}
+
+.event-card:nth-child(9) {
+    animation-delay: 0.45s;
+}
+
+/* Modal animations */
+.modal.active .modal-overlay {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal.active .modal-content {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* Stat cards slide in */
+.stat-card {
+    animation: slideInRight 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.stat-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Loading shimmer effect */
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--bg-tertiary) 0%,
+            var(--surface) 50%,
+            var(--bg-tertiary) 100%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Hover glow effect */
+.event-card:hover {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+.filter-pill,
+.toggle-btn,
+.stream-option,
+.event-card {
+    transition: all var(--transition-base);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
