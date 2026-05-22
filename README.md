@@ -1,3 +1,5 @@
+![streammax](./public/banner.svg)
+
 # StreamMax - Modular Streaming Platform Template
 
 A high-performance, secure, multi-platform streaming application template built in Rust. Easily rebrand for different content types: sports, movies, series, TV, and more.
